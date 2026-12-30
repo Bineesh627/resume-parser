@@ -95,7 +95,6 @@ API Server runs at `http://localhost:5001`.
 | `POST` | `/api/v1/extract` | Process resume file into normalized candidate JSON |
 | `POST` | `/api/v1/validate` | Validate candidate JSON fields and compute total experience |
 | `POST` | `/api/v1/summary` | Generate executive candidate summary |
-| `POST` | `/api/v1/embedding` | Generate vector embedding for text |
 
 ### API Documentation
 
