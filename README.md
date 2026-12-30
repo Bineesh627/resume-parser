@@ -83,6 +83,14 @@ API Server runs at `http://localhost:5001`.
 | `POST` | `/api/v1/summary` | Generate executive candidate summary |
 | `POST` | `/api/v1/embedding` | Generate vector embedding for text |
 
+### API Documentation
+
+![Resume Parser API request and response flow](docs/api-docs.svg)
+
+Full request, response and error reference for the verified endpoints
+(`GET /health`, `POST /api/v1/parse`, `POST /api/v1/extract`,
+`POST /api/v1/validate`, `POST /api/v1/summary`): [docs/api.md](docs/api.md).
+
 ---
 
 ## Docker Deployment
