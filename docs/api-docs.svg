@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">Resume Parser API request and response flow</title>
+  <desc id="desc">Document upload flows through Docling extraction, entity extraction, normalization and validation to structured candidate JSON, with the verified Flask endpoints listed below.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#102a4c"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16283f"/><stop offset="1" stop-color="#122036"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/>
+    </marker>
+    <style>
+      .h{font:700 30px 'Segoe UI',Arial,sans-serif;fill:#f0f7ff}
+      .sub{font:400 15px 'Segoe UI',Arial,sans-serif;fill:#9db8d6}
+      .t{font:700 17px 'Segoe UI',Arial,sans-serif;fill:#eaf4ff}
+      .b{font:400 13.5px 'Segoe UI',Arial,sans-serif;fill:#a9c2de}
+      .mono{font:600 13px 'Consolas','SF Mono',monospace;fill:#7dd3fc}
+      .small{font:400 12.5px 'Segoe UI',Arial,sans-serif;fill:#8fb0d4}
+      .card{fill:url(#box);stroke:#2b4a73;stroke-width:1.5}
+      .accent{fill:#0ea5e9}
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="url(#bg)"/>
+  <text x="48" y="58" class="h">Resume Parser API</text>
+  <text x="48" y="86" class="sub">Request / response flow &#183; Flask service on port 5001 &#183; routes verified in service.py</text>
+
+  <!-- pipeline cards -->
+  <g>
+    <rect x="48" y="128" width="196" height="150" rx="14" class="card"/><rect x="48" y="128" width="196" height="6" rx="3" class="accent"/>
+    <text x="68" y="168" class="t">1. Document upload</text>
+    <text x="68" y="196" class="b">PDF, DOCX, TXT or image</text>
+    <text x="68" y="218" class="b">(PNG, JPG, TIFF, BMP)</text>
+    <text x="68" y="248" class="mono">file / text input</text>
+  </g>
+  <path d="M252 203 H284" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="292" y="128" width="196" height="150" rx="14" class="card"/><rect x="292" y="128" width="196" height="6" rx="3" class="accent"/>
+    <text x="312" y="168" class="t">2. Docling extraction</text>
+    <text x="312" y="196" class="b">Docling conversion with</text>
+    <text x="312" y="218" class="b">native fallback parser</text>
+    <text x="312" y="248" class="mono">text &#183; markdown &#183; tables</text>
+  </g>
+  <path d="M496 203 H528" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="536" y="128" width="196" height="150" rx="14" class="card"/><rect x="536" y="128" width="196" height="6" rx="3" class="accent"/>
+    <text x="556" y="168" class="t">3. Entity extraction</text>
+    <text x="556" y="196" class="b">Name, contact, skills,</text>
+    <text x="556" y="218" class="b">experience, education,</text>
+    <text x="556" y="240" class="b">projects and more</text>
+  </g>
+  <path d="M740 203 H772" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="780" y="128" width="196" height="150" rx="14" class="card"/><rect x="780" y="128" width="196" height="6" rx="3" class="accent"/>
+    <text x="800" y="168" class="t">4. Normalize + validate</text>
+    <text x="800" y="196" class="b">Titles, skills, dates,</text>
+    <text x="800" y="218" class="b">email / phone / URL checks,</text>
+    <text x="800" y="240" class="b">total experience</text>
+  </g>
+  <path d="M984 203 H1016" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="1024" y="128" width="140" height="150" rx="14" class="card"/><rect x="1024" y="128" width="140" height="6" rx="3" fill="#34d399"/>
+    <text x="1040" y="168" class="t">5. JSON out</text>
+    <text x="1040" y="196" class="b">Structured</text>
+    <text x="1040" y="218" class="b">candidate JSON</text>
+    <text x="1040" y="240" class="b">+ markdown</text>
+    <text x="1040" y="262" class="small">embedding_status</text>
+  </g>
+
+  <!-- endpoints panel -->
+  <rect x="48" y="322" width="1104" height="238" rx="16" class="card"/>
+  <text x="76" y="362" class="t">Verified endpoints</text>
+  <text x="76" y="388" class="small">Full request, response and error reference: docs/api.md</text>
+  <g class="mono">
+    <text x="76" y="428">GET  /health</text>
+    <text x="76" y="462">POST /api/v1/parse</text>
+    <text x="76" y="496">POST /api/v1/extract</text>
+    <text x="620" y="428">POST /api/v1/validate</text>
+    <text x="620" y="462">POST /api/v1/summary</text>
+  </g>
+  <g class="b">
+    <text x="300" y="428">status, service, docling_available, mode</text>
+    <text x="300" y="462">markdown + parsed_json (metadata, content)</text>
+    <text x="300" y="496">success, data.candidate, data.markdown, errors</text>
+    <text x="850" y="428">is_valid, warnings, total_experience</text>
+    <text x="850" y="462">summary</text>
+  </g>
+  <text x="76" y="536" class="small">Errors: 400 with error_code (INVALID_DOCUMENT, PASSWORD_PROTECTED, CORRUPTED_FILE, UNSUPPORTED_FORMAT); 500 SERVER_ERROR on /parse.</text>
+  <text x="48" y="606" class="small">Diagram of the implemented pipeline only &#8212; not a UI screenshot. No /api/v1/embedding route is registered in service.py.</text>
+</svg>
