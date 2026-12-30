@@ -2,6 +2,20 @@
 
 Production-ready AI microservice for the **TalentGrade AI platform** that parses resumes in PDF, DOCX, TXT, and Image formats, converts them using **Docling**, normalizes and validates fields, generates embeddings, and outputs structured candidate JSON.
 
+## Demo
+
+No public deployment is available yet. This is an API-only microservice, so there is no web UI screenshot; see the API documentation flow under [API Endpoints](#api-endpoints). Run it locally:
+
+```bash
+git clone https://github.com/Bineesh627/resume-parser.git
+cd resume-parser
+pip install -r requirements.txt
+cp .env.example .env
+python service.py
+```
+
+The API server runs at `http://localhost:5001`. Check `http://localhost:5001/health`, then send requests to endpoints such as `POST /api/v1/extract`.
+
 ---
 
 ## Features
