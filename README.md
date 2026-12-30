@@ -93,3 +93,26 @@ Build and run container:
 docker build -t talentgrade-resume-parser .
 docker run -p 5001:5001 --env-file .env talentgrade-resume-parser
 ```
+
+## Architecture
+
+```mermaid
+flowchart LR
+    D[Resume PDF / DOCX / TXT / image] --> P[Docling conversion]
+    P --> X[Entity extraction]
+    X --> N[Normalization + validation]
+    N --> S[Pydantic schemas]
+    S --> J[Structured candidate JSON]
+    J --> E[Embeddings]
+    J --> A[Flask REST API / Python SDK]
+```
+
+## Highlights
+
+- Multi-format ingestion: PDF, DOCX, TXT and image resumes converted with Docling.
+- Structured candidate JSON with normalization and validation of fields, dates and experience.
+- Embedding generation for downstream matching and search.
+- Dual use as a Python module or a standalone Flask REST API, with Docker deployment.
+- Pytest test suite included in `tests/`.
+
+<!-- TODO screenshots: API request/response example, parsed candidate JSON output, health endpoint. Add live demo or video link when deployed. -->
